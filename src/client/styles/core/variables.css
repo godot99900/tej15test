@@ -1,0 +1,51 @@
+:root {
+  --theme: "light";
+  --breakPoint-tablet: 800px;
+  --breakPoint-Desktop: 1024px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+  
+  --bgDark: #050816;
+  --bgDarkSecondary: #0a0f1a;
+  --accentCyan: #00e6ff;
+  --accentCyanDim: rgba(0, 230, 255, 0.6);
+  --accentCyanGlow: rgba(0, 230, 255, 0.3);
+  --accentCyanSubtle: rgba(0, 230, 255, 0.15);
+  
+  --boxBackgroundColor: rgba(5, 8, 22, 0.85);
+  --fontColor: #00e6ff;
+  --fontColorLight: #fff;
+  --primaryColor: #00e6ff;
+  --primaryColorHover: #33ebff;
+  --primaryColorDisabled: linear-gradient(
+    135deg,
+    rgba(0, 100, 110, 0.5) 0%,
+    rgba(0, 80, 90, 0.5) 100%
+  );
+  --secondaryColor: #00e6ff;
+  --secondaryColorHover: #33ebff;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transitionFast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --primaryColorDark: #00e6ff;
+  --primaryColorHoverDark: #33ebff;
+  --primaryColorDisabledDark: rgba(0, 100, 110, 0.4);
+  --secondaryColorDark: #00e6ff;
+  --secondaryColorHoverDark: #33ebff;
+  --fontColorDark: #00e6ff;
+  
+  --accentGold: #00e6ff;
+  --accentPurple: #00e6ff;
+  --royalRed: #ff4444;
+  
+  --glassBg: rgba(5, 8, 22, 0.8);
+  --glassBorder: rgba(0, 230, 255, 0.2);
+  --glassGlow: rgba(0, 230, 255, 0.15);
+  --shadowSm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadowMd: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadowLg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadowGlow: 0 0 20px var(--glassGlow);
+  
+  --borderCyan: 1px solid rgba(0, 230, 255, 0.3);
+  --borderCyanGlow: 0 0 10px rgba(0, 230, 255, 0.3), inset 0 0 10px rgba(0, 230, 255, 0.1);
+}

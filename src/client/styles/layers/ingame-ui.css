@@ -1,0 +1,653 @@
+/* In-Game UI Styles - FRONTX Futuristic Theme */
+/* Performance-optimized version with GPU-friendly animations */
+
+/* === Performance Variables === */
+:root {
+  --frontx-blur-heavy: blur(10px);
+  --frontx-blur-light: blur(6px);
+  --frontx-blur-minimal: blur(4px);
+  --frontx-transition-fast: 150ms;
+  --frontx-transition-normal: 200ms;
+}
+
+/* Reduced motion preference for accessibility and performance */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Low-end device optimizations via media query */
+@media (max-resolution: 1dppx) {
+  :root {
+    --frontx-blur-heavy: blur(6px);
+    --frontx-blur-light: blur(4px);
+    --frontx-blur-minimal: blur(2px);
+  }
+}
+
+/* === Base Glass Panel Style === */
+.frontx-glass-panel {
+  background: rgba(0, 20, 45, 0.5);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.4);
+  border-radius: 12px;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 8px rgba(0, 230, 255, 0.3),
+    0 0 1px rgba(0, 230, 255, 0.5);
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.frontx-glass-panel-subtle {
+  background: rgba(0, 20, 45, 0.4);
+  backdrop-filter: var(--frontx-blur-light);
+  -webkit-backdrop-filter: var(--frontx-blur-light);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 0 4px rgba(0, 230, 255, 0.2);
+  will-change: transform, opacity;
+}
+
+/* === Neon Glow Effects === */
+.frontx-neon-text {
+  color: #00e6ff;
+  text-shadow: 0 0 8px rgba(0, 230, 255, 0.5);
+}
+
+.frontx-neon-border {
+  border: 1px solid rgba(0, 230, 255, 0.45);
+  box-shadow: 0 0 6px rgba(0, 230, 255, 0.35);
+}
+
+.frontx-neon-glow {
+  box-shadow: 
+    0 0 6px rgba(0, 230, 255, 0.35),
+    0 0 12px rgba(0, 230, 255, 0.2);
+}
+
+/* === Leaderboard Panel === */
+.frontx-leaderboard {
+  background: rgba(0, 20, 45, 0.55);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(0, 230, 255, 0.25),
+    0 0 2px rgba(0, 230, 255, 0.4);
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.frontx-leaderboard-header {
+  background: rgba(0, 40, 60, 0.6);
+  border-bottom: 1px solid rgba(0, 230, 255, 0.3);
+  padding: 8px 0;
+}
+
+.frontx-leaderboard-header > div {
+  color: #00e6ff;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(0, 230, 255, 0.3);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.frontx-leaderboard-row {
+  transition: background-color var(--frontx-transition-fast) ease;
+  border-bottom: 1px solid rgba(0, 230, 255, 0.1);
+}
+
+.frontx-leaderboard-row:hover {
+  background: rgba(0, 230, 255, 0.1);
+}
+
+.frontx-leaderboard-row.my-player {
+  background: rgba(0, 230, 255, 0.08);
+  border-left: 2px solid #00e6ff;
+}
+
+.frontx-leaderboard-row > div {
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 4px;
+}
+
+.frontx-leaderboard-expand-btn {
+  background: rgba(0, 20, 45, 0.6);
+  border: 1px solid rgba(0, 230, 255, 0.3);
+  border-radius: 6px;
+  color: #00e6ff;
+  padding: 4px 12px;
+  margin-top: 8px;
+  transition: transform var(--frontx-transition-fast) ease, 
+              background-color var(--frontx-transition-fast) ease,
+              border-color var(--frontx-transition-fast) ease;
+}
+
+.frontx-leaderboard-expand-btn:hover {
+  background: rgba(0, 230, 255, 0.15);
+  border-color: rgba(0, 230, 255, 0.6);
+  transform: scale(1.02);
+}
+
+/* === Right Sidebar (Timer/Controls) === */
+.frontx-right-sidebar {
+  background: rgba(0, 20, 45, 0.55);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 
+    0 5px 18px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 8px rgba(0, 230, 255, 0.25),
+    0 0 1px rgba(0, 230, 255, 0.45);
+  padding: 12px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.frontx-timer {
+  background: rgba(0, 30, 50, 0.7);
+  border: 1px solid rgba(0, 230, 255, 0.4);
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #00e6ff;
+  font-weight: 600;
+  font-family: monospace;
+  text-shadow: 0 0 4px rgba(0, 230, 255, 0.4);
+}
+
+.frontx-timer.warning {
+  color: #ff8080;
+  border-color: rgba(255, 128, 128, 0.4);
+  text-shadow: 0 0 4px rgba(255, 128, 128, 0.4);
+}
+
+.frontx-sidebar-btn {
+  background: rgba(0, 30, 50, 0.5);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px;
+  transition: transform var(--frontx-transition-fast) ease,
+              background-color var(--frontx-transition-fast) ease,
+              border-color var(--frontx-transition-fast) ease;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.frontx-sidebar-btn:hover {
+  background: rgba(0, 230, 255, 0.15);
+  border-color: rgba(0, 230, 255, 0.5);
+  transform: scale(1.03);
+}
+
+.frontx-sidebar-btn img {
+  filter: drop-shadow(0 0 2px rgba(0, 230, 255, 0.3));
+}
+
+/* === Control Panel (Bottom Left HUD) === */
+.frontx-control-panel {
+  background: rgba(0, 20, 45, 0.55);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.35);
+  border-radius: 12px;
+  box-shadow: 
+    0 5px 18px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 8px rgba(0, 230, 255, 0.25),
+    0 0 1px rgba(0, 230, 255, 0.45);
+  padding: 16px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.frontx-resource-box {
+  background: rgba(0, 30, 50, 0.6);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.frontx-resource-label {
+  color: #00e6ff;
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(0, 230, 255, 0.4);
+}
+
+.frontx-resource-value {
+  color: #fff;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.frontx-resource-rate {
+  font-size: 12px;
+}
+
+.frontx-resource-rate.positive {
+  color: #4ade80;
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.4);
+}
+
+.frontx-resource-rate.neutral {
+  color: #fbbf24;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+}
+
+/* Attack Ratio Slider */
+.frontx-slider-container {
+  margin-top: 16px;
+}
+
+.frontx-slider-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.frontx-slider-value {
+  color: #00e6ff;
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(0, 230, 255, 0.4);
+}
+
+.frontx-slider-track {
+  height: 8px;
+  background: rgba(0, 230, 255, 0.15);
+  border-radius: 4px;
+  position: relative;
+}
+
+.frontx-slider-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00e6ff 0%, #00b8cc 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(0, 230, 255, 0.5);
+  transition: width 0.1s ease;
+}
+
+.frontx-slider input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: transparent;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.frontx-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #00e6ff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 230, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frontx-slider input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 230, 255, 0.8);
+}
+
+.frontx-slider input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #00e6ff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 230, 255, 0.6);
+}
+
+/* === Left Sidebar === */
+.frontx-left-sidebar {
+  background: rgba(0, 20, 45, 0.55);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.35);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 
+    0 5px 18px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 8px rgba(0, 230, 255, 0.25),
+    0 0 1px rgba(0, 230, 255, 0.45);
+  padding: 12px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.frontx-left-sidebar-btn {
+  background: rgba(0, 30, 50, 0.5);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px;
+  transition: transform var(--frontx-transition-fast) ease,
+              background-color var(--frontx-transition-fast) ease,
+              border-color var(--frontx-transition-fast) ease;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.frontx-left-sidebar-btn:hover {
+  background: rgba(0, 230, 255, 0.15);
+  border-color: rgba(0, 230, 255, 0.5);
+  transform: scale(1.03);
+}
+
+.frontx-team-label {
+  background: rgba(0, 30, 50, 0.6);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* === Action Buttons (HUD Style) === */
+.frontx-action-btn {
+  background: rgba(0, 20, 45, 0.6);
+  backdrop-filter: var(--frontx-blur-minimal);
+  -webkit-backdrop-filter: var(--frontx-blur-minimal);
+  border: 1px solid rgba(0, 230, 255, 0.3);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform var(--frontx-transition-fast) ease,
+              background-color var(--frontx-transition-fast) ease,
+              border-color var(--frontx-transition-fast) ease;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.9);
+  will-change: transform;
+}
+
+.frontx-action-btn:hover {
+  background: rgba(0, 230, 255, 0.15);
+  border-color: rgba(0, 230, 255, 0.6);
+  transform: scale(1.03);
+}
+
+.frontx-action-btn:active {
+  transform: scale(0.98);
+}
+
+.frontx-action-btn img {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 2px rgba(0, 230, 255, 0.3));
+  transition: transform var(--frontx-transition-fast) ease;
+}
+
+.frontx-action-btn:hover img {
+  transform: scale(1.05);
+}
+
+.frontx-action-btn span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.frontx-action-btn.red {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+.frontx-action-btn.red:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.frontx-action-btn.green {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+.frontx-action-btn.green:hover {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+}
+
+.frontx-action-btn.yellow {
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+.frontx-action-btn.yellow:hover {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+.frontx-action-btn.indigo {
+  border-color: rgba(99, 102, 241, 0.4);
+  color: #a5b4fc;
+}
+.frontx-action-btn.indigo:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.35);
+}
+
+.frontx-action-btn.sky {
+  border-color: rgba(0, 230, 255, 0.4);
+  color: #00e6ff;
+}
+.frontx-action-btn.sky:hover {
+  background: rgba(0, 230, 255, 0.15);
+  border-color: rgba(0, 230, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 230, 255, 0.35);
+}
+
+/* === Player Panel (Tooltip/Info) === */
+.frontx-player-panel {
+  background: rgba(0, 20, 45, 0.7);
+  backdrop-filter: var(--frontx-blur-heavy);
+  -webkit-backdrop-filter: var(--frontx-blur-heavy);
+  border: 1px solid rgba(0, 230, 255, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(0, 230, 255, 0.25);
+  padding: 16px;
+  animation: frontx-panel-appear 0.2s ease-out;
+  will-change: transform, opacity;
+}
+
+@keyframes frontx-panel-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.frontx-player-panel-header {
+  border-bottom: 1px solid rgba(0, 230, 255, 0.2);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.frontx-player-name {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.frontx-player-badge {
+  background: rgba(0, 230, 255, 0.1);
+  border: 1px solid rgba(0, 230, 255, 0.3);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #00e6ff;
+}
+
+.frontx-player-stat {
+  background: rgba(0, 30, 50, 0.5);
+  border: 1px solid rgba(0, 230, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.frontx-player-stat-icon {
+  font-size: 16px;
+}
+
+.frontx-player-stat-value {
+  color: #fff;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.frontx-player-stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+/* === Divider === */
+.frontx-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 230, 255, 0.4) 50%,
+    transparent 100%
+  );
+  margin: 12px 0;
+}
+
+/* === Pulsing Glow Animation === */
+@keyframes frontx-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(0, 230, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(0, 230, 255, 0.55);
+  }
+}
+
+.frontx-pulse-glow {
+  animation: frontx-pulse-glow 2s ease-in-out infinite;
+}
+
+/* === Tooltip Styles === */
+.frontx-tooltip {
+  background: rgba(0, 20, 45, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 230, 255, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 230, 255, 0.3);
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 13px;
+  animation: frontx-tooltip-appear 0.2s ease-out;
+}
+
+@keyframes frontx-tooltip-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.frontx-tooltip-title {
+  color: #00e6ff;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* === Crown/Identity Icon Glow === */
+.frontx-crown-glow {
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+  animation: frontx-crown-pulse 2s ease-in-out infinite;
+}
+
+@keyframes frontx-crown-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.9));
+  }
+}
+
+/* === Build Menu === */
+.frontx-build-menu {
+  background: rgba(0, 20, 45, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 230, 255, 0.4);
+  border-radius: 14px;
+  box-shadow: 
+    0 0 15px rgba(0, 230, 255, 0.3),
+    inset 0 0 20px rgba(0, 230, 255, 0.05);
+  padding: 16px;
+}
+
+.frontx-build-item {
+  background: rgba(0, 30, 50, 0.5);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.frontx-build-item:hover {
+  background: rgba(0, 230, 255, 0.1);
+  border-color: rgba(0, 230, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 230, 255, 0.3);
+  transform: scale(1.02);
+}
+
+.frontx-build-item:disabled,
+.frontx-build-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.frontx-build-item:disabled:hover,
+.frontx-build-item.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* === Win Modal === */
+.frontx-win-modal {
+  background: rgba(0, 20, 45, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(0, 230, 255, 0.5);
+  border-radius: 16px;
+  box-shadow: 
+    0 0 30px rgba(0, 230, 255, 0.4),
+    inset 0 0 30px rgba(0, 230, 255, 0.1);
+}

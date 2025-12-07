@@ -1,0 +1,63 @@
+Do NOT rewrite the game logic or map canvas.
+Only update the visual look of existing in-game UI panels to match the new FRONTX menu style.
+
+Modify the following UI components:
+
+1) Player Status Panel (top right)
+2) Leaderboard panel (top left)
+3) Troop/Gold HUD bottom left
+4) Action button bar bottom center
+5) Tooltip / Info popups
+
+=== General Style Rules ===
+
+• Replace old solid blocks with semi-transparent glass panels
+   background: rgba(0, 20, 45, 0.45)
+   backdrop-filter: blur(12px)
+
+• Use neon cyan (#00e6ff) border glow:
+   border: 1px solid rgba(0,230,255,0.45)
+   box-shadow: 0 0 6px rgba(0,230,255,0.35)
+
+• Use rounded corners:
+   border-radius: 12px
+
+• UI font weight similar to menu, readable high-contrast text
+
+• Add hover pulse animation on buttons and icons:
+   transform: scale(1.05)
+   transition: 200ms ease
+   glow intensifies slightly
+
+• Icons remain visible and static — no shifting or snapping
+
+=== Leaderboard Panel (Top Left) ===
+- Convert to futuristic panel style
+- row hover highlight: subtle cyan glow
+- icons and text aligned cleanly
+
+=== Player Stats Panel (Top Right) ===
+- same glass neon panel style
+- align icons vertically with spacing
+- add tiny pulsing glow around crown or identity icon
+
+=== Resource HUD (Bottom Left) ===
+- redesign to match theme with glass panel
+- neon text for values
+- progress / attack ratio bar redesigned with cyan filled slider
+
+=== Action Button Bar (Bottom Center) ===
+- convert the square icons into pill/rounded HUD buttons
+- add hover glow and optional subtle click animation
+- icon size should be consistent
+
+=== Tooltip Popups ===
+- switch to small floating hologram style
+- blurred background & cyan border
+- subtle fade + scale-in animation
+
+=== Layout Rules ===
+• Respect existing layout and interaction logic
+• Only change appearance, spacing, panel sizing, and animations
+
+Goal: Make in-game UI visually match the futuristic neon-glass military HUD shown in the menu, without rewriting gameplay UI architecture.

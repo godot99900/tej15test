@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" class="h-full dark" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>FrontX - Strategic Warfare</title>
+    <link rel="manifest" href="../../resources/manifest.json" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="../../resources/images/Favicon.svg"
+    />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="FrontX - Command your forces, forge alliances, and dominate the battlefield in this epic multiplayer strategy game."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="FrontX - Strategic Warfare" />
+    <meta
+      property="og:description"
+      content="Command your forces, forge alliances, and dominate the battlefield in this epic multiplayer strategy game!"
+    />
+    <meta property="og:type" content="game" />
+
+    <!-- Critical CSS to prevent FOUC -->
+    <style>
+      .preload * {
+        -webkit-transition: none !important;
+        -moz-transition: none !important;
+        -ms-transition: none !important;
+        -o-transition: none !important;
+        transition: none !important;
+      }
+
+      html {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      html.preload {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      body {
+        background: #050816;
+        color: #00e6ff;
+      }
+
+      #frontx-bg-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* display:none if child has class parent-hidden since we can't use shadow DOM in Lit due to Tailwind */
+      .component-hideable:has(> .parent-hidden) {
+        display: none;
+      }
+    </style>
+
+    <!-- Immediate execution to prevent FOUC -->
+    <script>
+      document.documentElement.className = "preload dark";
+    </script>
+  </head>
+
+  <body
+    class="h-full select-none font-sans min-h-screen bg-opacity-0 transition-opacity duration-300 ease-in-out flex flex-col"
+    style="background: #050816;"
+  >
+    <!-- World Map Background Layer -->
+    <div id="worldmap-layer"></div>
+
+    <!-- Canvas Background Container -->
+    <div id="frontx-bg-container"></div>
+
+    <header class="l-header">
+      <div class="l-header__content">
+        <h1 class="frontx-title">FRONTX</h1>
+        <div id="game-version" class="l-header__highlightText text-center">
+          Loading version...
+        </div>
+      </div>
+    </header>
+
+    <gutter-ads></gutter-ads>
+
+    <!-- Main container with new layout -->
+    <main class="flex justify-center flex-grow">
+      <div class="frontx-menu">
+        <!-- Left Panel -->
+        <div class="frontx-left-panel">
+          <!-- User Bar -->
+          <div class="frontx-user-bar">
+            <flag-input class="flex-shrink-0"></flag-input>
+          </div>
+          
+          <!-- Username Input -->
+          <username-input class="frontx-username-input"></username-input>
+          
+          <token-login class="hidden"></token-login>
+
+          <!-- Radar Icon -->
+          <div class="frontx-radar-icon"></div>
+
+          <!-- Main Buttons -->
+          <o-button
+            id="single-player"
+            title="Single Player"
+            translationKey="main.single_player"
+            block
+          ></o-button>
+
+          <!-- Create/Join Lobby Row -->
+          <div class="frontx-lobby-buttons">
+            <o-button
+              id="host-lobby-button"
+              title="Create Lobby"
+              translationKey="main.create_lobby"
+              icon="wrench"
+              tooltip="Host your own match"
+              block
+            ></o-button>
+            <o-button
+              id="join-private-lobby-button"
+              title="Join Lobby"
+              translationKey="main.join_lobby"
+              icon="globe"
+              tooltip="Search and join existing rooms"
+              block
+            ></o-button>
+          </div>
+
+          <o-button
+            id="help-button"
+            title="Instructions"
+            translationKey="main.instructions"
+            block
+          ></o-button>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="frontx-right-panel">
+          <div class="frontx-join-panel">
+            <public-lobby class="block"></public-lobby>
+          </div>
+
+          <!-- Language Selector - styled and positioned -->
+          <div class="frontx-lang-selector-container">
+            <lang-selector></lang-selector>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Button -->
+    <button
+      id="settings-button"
+      title="Settings"
+      class="frontx-settings-btn"
+    >
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+
+    <!-- Game components -->
+    <div id="customMenu" class="mt-4 sm:mt-6 lg:mt-8">
+      <ul></ul>
+    </div>
+    <div id="app"></div>
+    <div id="radialMenu" class="radial-menu"></div>
+    <div class="flex gap-2 fixed right-[10px] top-[10px] z-50 flex-col">
+      <player-info-overlay></player-info-overlay>
+    </div>
+    <div
+      class="fixed bottom-[30px] sm:bottom-auto sm:top-[20px] z-50 mx-auto max-w-max inset-x-0 items-center"
+    >
+      <heads-up-message></heads-up-message>
+    </div>
+
+    <div
+      class="bottom-0 w-full flex-col-reverse sm:flex-row z-50 md:w-[320px]"
+      style="position: fixed; pointer-events: none"
+    >
+      <div
+        class="w-full md:w-2/3 md:fixed sm:right-0 md:bottom-0 md:flex flex-col items-end"
+        style="pointer-events: none"
+      >
+        <chat-display></chat-display>
+        <events-display></events-display>
+      </div>
+      <div style="pointer-events: auto">
+        <control-panel></control-panel>
+      </div>
+    </div>
+
+    <!-- Footer section -->
+    <footer
+      id="main-footer"
+      class="flex flex-col justify-center px-4 py-4 md:px-6 md:py-4"
+      style="background: linear-gradient(180deg, rgba(5, 8, 22, 0.9) 0%, rgba(5, 8, 22, 0.95) 100%); border-top: 1px solid rgba(0, 230, 255, 0.15)"
+    >
+      <div
+        class="flex flex-col md:flex-row flex-nowrap justify-between items-center gap-3 md:gap-0 w-full max-w-[860px] flex-1 mx-auto"
+      >
+        <div
+          class="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center md:justify-start flex-shrink-0 text-sm"
+          style="color: rgba(0, 230, 255, 0.5);"
+        >
+          <a
+            id="footer-privacy-policy"
+            href="#"
+            data-i18n="main.privacy_policy"
+            class="hover:text-cyan-400 transition-colors duration-200 whitespace-nowrap"
+            style="color: rgba(0, 230, 255, 0.5);"
+            target="_blank"
+          >
+            Privacy Policy
+          </a>
+          <a
+            id="footer-terms-of-service"
+            href="#"
+            data-i18n="main.terms_of_service"
+            class="hover:text-cyan-400 transition-colors duration-200 whitespace-nowrap"
+            style="color: rgba(0, 230, 255, 0.5);"
+            target="_blank"
+          >
+            Terms of Service
+          </a>
+        </div>
+        <div class="flex justify-center flex-shrink-0 text-xs" style="color: rgba(0, 230, 255, 0.4);">
+          <span>FrontX</span>
+        </div>
+        <div
+          class="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center md:justify-end flex-shrink-0 text-sm"
+          style="color: rgba(0, 230, 255, 0.5);"
+        >
+          <a
+            id="footer-support"
+            href="#"
+            class="hover:text-cyan-400 transition-colors duration-200 whitespace-nowrap"
+            style="color: rgba(0, 230, 255, 0.5);"
+            target="_blank"
+          >
+            Support
+          </a>
+          <a
+            id="footer-contact"
+            href="#"
+            class="hover:text-cyan-400 transition-colors duration-200 whitespace-nowrap"
+            style="color: rgba(0, 230, 255, 0.5);"
+            target="_blank"
+          >
+            Contact
+          </a>
+        </div>
+      </div>
+      <!-- License Notice -->
+      <div class="text-center text-xs mt-3 pt-3" style="color: rgba(0, 230, 255, 0.3); border-top: 1px solid rgba(0, 230, 255, 0.1);">
+        <span>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" style="color: rgba(0, 230, 255, 0.5);" class="hover:text-cyan-400 transition-colors">GNU AGPL v3.0</a></span>
+      </div>
+    </footer>
+    <script>
+      (async function loadFooterLinks() {
+        try {
+          const response = await fetch('/config/links.json');
+          if (!response.ok) return;
+          const config = await response.json();
+          const links = config.footer_links;
+          
+          if (links.privacy_policy?.url) {
+            document.getElementById('footer-privacy-policy').href = links.privacy_policy.url;
+          }
+          if (links.terms_of_service?.url) {
+            document.getElementById('footer-terms-of-service').href = links.terms_of_service.url;
+          }
+          if (links.support?.url) {
+            document.getElementById('footer-support').href = links.support.url;
+          }
+          if (links.contact?.url) {
+            document.getElementById('footer-contact').href = links.contact.url;
+          }
+        } catch (e) {
+          console.log('Footer links config not loaded');
+        }
+      })();
+    </script>
+    <account-button></account-button>
+    <!-- Game modals and overlays -->
+    <single-player-modal></single-player-modal>
+    <host-lobby-modal></host-lobby-modal>
+    <join-private-lobby-modal></join-private-lobby-modal>
+    <emoji-table></emoji-table>
+    <build-menu></build-menu>
+    <win-modal></win-modal>
+    <game-starting-modal></game-starting-modal>
+    <game-top-bar></game-top-bar>
+    <unit-display></unit-display>
+    <div class="flex fixed top-[20px] right-[20px] z-[1000] items-start gap-2">
+      <replay-panel></replay-panel>
+      <game-right-sidebar></game-right-sidebar>
+    </div>
+    <settings-modal></settings-modal>
+    <player-panel></player-panel>
+    <spawn-timer></spawn-timer>
+    <help-modal></help-modal>
+    <!-- Dark mode button hidden as per design requirements -->
+    <dark-mode-button class="hidden"></dark-mode-button>
+    <stats-button></stats-button>
+    <alert-frame></alert-frame>
+    <chat-modal></chat-modal>
+    <user-setting></user-setting>
+    <multi-tab-modal></multi-tab-modal>
+    <game-left-sidebar></game-left-sidebar>
+    <flag-input-modal></flag-input-modal>
+    <performance-overlay></performance-overlay>
+    <territory-patterns-modal>
+      <button
+        id="territory-patterns-input-preview-button"
+        class="hidden"
+        title="Pick a pattern!"
+      ></button>
+    </territory-patterns-modal>
+    <username-input class="hidden"></username-input>
+    <news-button class="hidden component-hideable"></news-button>
+    <matchmaking-button class="hidden"></matchmaking-button>
+    <div
+      id="language-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex justify-center items-center"
+    >
+      <div class="rounded-lg shadow-lg p-6 w-96 max-w-full" style="background: rgba(5, 8, 22, 0.95); border: 1px solid rgba(0, 230, 255, 0.3);">
+        <h2 class="text-xl font-semibold mb-4" style="color: #00e6ff;">Select Language</h2>
+        <div
+          id="language-list"
+          class="space-y-2 max-h-80 overflow-y-auto"
+        ></div>
+        <button
+          class="mt-4 w-full py-2 px-4 rounded transition-colors"
+          style="background: rgba(0, 230, 255, 0.1); border: 1px solid rgba(0, 230, 255, 0.4); color: #00e6ff;"
+          onclick="document.getElementById('language-modal').classList.add('hidden')"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+    <!-- Scripts -->
+    <script>
+      // Remove preload class after everything is loaded
+      window.addEventListener("load", function () {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("preload");
+        });
+      });
+    </script>
+  </body>
+</html>

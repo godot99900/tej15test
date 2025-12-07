@@ -1,0 +1,106 @@
+You already applied neon UI and glow borders successfully.
+Now improve the visuals further so it looks exactly like the polished reference image I provided earlier.
+
+Do NOT change gameplay logic.
+
+IMPROVEMENTS REQUIRED BASED ON CURRENT OUTPUT:
+
+TERRITORY RENDERING
+• Current regions look flat/dull.
+Replace region fills with soft pastel colors with a brushed texture overlay and slight vignette gradient.
+Colors must be subtle but distinct — same pastel palette given earlier.
+
+BORDER GLOW IMPROVEMENT
+• Current glow is too harsh and plastic-looking.
+Change glow to
+
+softer halo
+
+diffused spread
+
+brightness depending on zoom level
+
+outer cyan at 30% opacity
+
+inner border line at 70% opacity
+
+TERRITORY LABELING
+Increase legibility:
+
+bigger text
+
+bolder
+
+shadow glow radius 3
+
+centered vertically
+
+ensure labels sit above UI but under popups
+
+WATER / OCEAN STYLING UPGRADE
+Your ocean is still flat navy.
+Update it to:
+
+A) subtle animated electric waves
+B) faint world grid overlay
+C) cyan edge glow around land coastlines
+
+MAP WORLD VIEW (ZOOMED OUT)
+Currently too grey/faded.
+Add:
+
+light embossed relief shading
+
+ambient bloom around continents
+
+subtle noise texture
+
+higher color contrast for captured regions
+
+UI PANEL STYLE CONSISTENCY
+Some panels match, others look mismatched or dull.
+Apply consistent styling to ALL panels:
+
+background: rgba(10,15,25,0.45)
+border: 1px solid rgba(0,230,255,0.4)
+backdrop-filter: blur(16px)
+box-shadow: 0 0 12px rgba(0,230,255,0.5)
+border-radius: 12px
+
+RADAR / FOG EDGE AT TOP OF SCREEN
+The dark fade at the top must be reworked:
+Replace with
+
+soft parallax fog/scanning wave
+
+subtle scrolling pulse light
+
+PERFORMANCE ENHANCEMENT
+Do NOT draw glow dynamically every frame.
+Cache territory glow into pre-render texture tiles so zoom/pan remains smooth.
+
+PRIORITY: MAP VISIBILITY
+Ensure regions remain readable when zoomed out.
+Increase boundary contrast + text sharpness when camera distance > threshold.
+
+REQUIRED TASKS TO IMPLEMENT
+
+✔ Modify map renderer so BIN data draws pastel embossed territories
+✔ Add coastline glow overlay layer
+✔ Improve global lighting layer
+✔ Apply new UI glass effect to all panels
+✔ Add cached glow textures to boost fps
+✔ Smooth zoom transitions (ease, no popping)
+
+FINAL EXPECTATION
+
+Your output must now:
+
+look like a premium neon war map
+
+match the second reference image’s sharpness and glow feel
+
+maintain 60fps performance on midrange hardware
+
+not alter any game logic, movement rules, or UI buttons
+Only rendering & styling should change.

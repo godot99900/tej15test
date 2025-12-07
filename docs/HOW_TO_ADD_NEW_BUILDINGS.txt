@@ -1,0 +1,287 @@
+================================================================================
+                    HOW TO ADD NEW BUILDINGS (e.g., FARMLAND)
+                         OpenFront Game Building Guide
+================================================================================
+
+This guide explains how to add a new building type to the OpenFront game.
+We'll use "Farmland" as an example, but the process applies to any new building.
+
+================================================================================
+STEP 1: ADD THE UNIT TYPE
+================================================================================
+
+File: src/core/game/Game.ts
+
+Add your new building to the UnitType enum:
+
+    export enum UnitType {
+      TransportShip = "Transport",
+      Warship = "Warship",
+      // ... existing types ...
+      Factory = "Factory",
+      Farmland = "Farmland",    // <-- Add your new building here
+    }
+
+Then add it to the _structureTypes set if it's a structure (building):
+
+    const _structureTypes: ReadonlySet<UnitType> = new Set([
+      UnitType.City,
+      UnitType.DefensePost,
+      UnitType.SAMLauncher,
+      UnitType.MissileSilo,
+      UnitType.Port,
+      UnitType.Factory,
+      UnitType.Farmland,        // <-- Add here if it's a structure
+    ]);
+
+================================================================================
+STEP 2: CONFIGURE BUILDING PROPERTIES
+================================================================================
+
+File: src/core/configuration/DefaultConfig.ts
+
+Add a case in the unitInfo() method to define your building's properties:
+
+    case UnitType.Farmland:
+      return {
+        cost: this.costWrapper(
+          (numUnits: number) =>
+            Math.min(500_000, Math.pow(2, numUnits) * 100_000),  // Cost formula
+          UnitType.Farmland,
+        ),
+        territoryBound: true,           // Building stays on territory
+        constructionDuration: this.instantBuild() ? 0 : 15 * 10,  // 15 seconds
+        upgradeDuration: this.instantBuild() ? 0 : 15 * 10,       // 15 sec upgrade
+        upgradable: true,               // Can be upgraded (optional)
+        canBuildTrainStation: false,    // Can build train station (optional)
+        experimental: false,            // If true, hidden from normal play
+      };
+
+PROPERTY EXPLANATIONS:
+- cost: Function that returns gold cost based on number of similar units owned
+- territoryBound: If true, building ownership transfers when territory is captured
+- constructionDuration: Ticks to build (10 ticks = 1 second)
+- upgradeDuration: Ticks to upgrade (10 ticks = 1 second)
+- upgradable: Whether the building can be leveled up
+- canBuildTrainStation: Whether trains can stop at this building
+- experimental: If true, building is hidden unless experimental mode is enabled
+- maxHealth: Health points if the building can be damaged (optional)
+
+================================================================================
+STEP 3: CREATE AN ICON
+================================================================================
+
+Files needed:
+- resources/icons/farmland.svg (or .png)
+
+1. Create your icon file (recommended: SVG or PNG, 64x64 pixels)
+2. Import it in the build menu:
+
+File: src/client/graphics/layers/BuildMenu.ts
+
+Add import at the top:
+    import farmlandIcon from "../../../../resources/icons/farmland.svg";
+
+================================================================================
+STEP 4: ADD TO BUILD MENU
+================================================================================
+
+File: src/client/graphics/layers/BuildMenu.ts
+
+Add your building to the buildTable array:
+
+    export const buildTable: BuildItemDisplay[][] = [
+      [
+        // ... existing items ...
+        {
+          unitType: UnitType.Farmland,
+          icon: farmlandIcon,
+          description: "build_menu.desc.farmland",
+          key: "unit_type.farmland",
+          countable: true,
+        },
+      ],
+    ];
+
+================================================================================
+STEP 5: ADD LOCALIZATION STRINGS
+================================================================================
+
+File: resources/lang/en.json (and other language files)
+
+Add these translation keys:
+
+    "unit_type.farmland": "Farmland",
+    "build_menu.desc.farmland": "Produces food to increase troop regeneration",
+
+================================================================================
+STEP 6: CREATE EXECUTION CLASS (Optional, for special behavior)
+================================================================================
+
+File: src/core/execution/FarmlandExecution.ts
+
+Create a new file if your building has special ongoing behavior:
+
+    import { Execution, Game, Unit } from "../game/Game";
+
+    export class FarmlandExecution implements Execution {
+      private active: boolean = true;
+      private mg: Game;
+
+      constructor(private farmland: Unit) {}
+
+      init(mg: Game, ticks: number): void {
+        this.mg = mg;
+      }
+
+      tick(ticks: number): void {
+        if (!this.farmland.isActive()) {
+          this.active = false;
+          return;
+        }
+        // Add your building's behavior here
+        // Example: Give bonus to owner every few ticks
+      }
+
+      isActive(): boolean {
+        return this.active;
+      }
+
+      activeDuringSpawnPhase(): boolean {
+        return false;
+      }
+    }
+
+================================================================================
+STEP 7: REGISTER IN CONSTRUCTION EXECUTION
+================================================================================
+
+File: src/core/execution/ConstructionExecution.ts
+
+1. Import your execution class:
+    import { FarmlandExecution } from "./FarmlandExecution";
+
+2. Add to the isStructure() method:
+    private isStructure(type: UnitType): boolean {
+      switch (type) {
+        case UnitType.Port:
+        case UnitType.MissileSilo:
+        // ... existing cases ...
+        case UnitType.Farmland:  // <-- Add here
+          return true;
+        default:
+          return false;
+      }
+    }
+
+3. Add to the completeConstruction() method:
+    case UnitType.Farmland:
+      this.mg.addExecution(new FarmlandExecution(this.structure!));
+      break;
+
+================================================================================
+STEP 8: ADD VISUAL RENDERING
+================================================================================
+
+File: src/client/graphics/layers/StructureLayer.ts
+
+Add your building to the unitConfigs:
+
+    private readonly unitConfigs: Partial<Record<UnitType, UnitRenderConfig>> = {
+      [UnitType.Port]: { ... },
+      [UnitType.City]: { ... },
+      // ... existing configs ...
+      [UnitType.Farmland]: {
+        icon: farmlandIcon,
+        borderRadius: BASE_BORDER_RADIUS * RADIUS_SCALE_FACTOR,
+        territoryRadius: BASE_TERRITORY_RADIUS * RADIUS_SCALE_FACTOR,
+      },
+    };
+
+File: src/client/graphics/layers/StructureIconsLayer.ts
+
+Add to the structures Map:
+
+    private readonly structures: Map<UnitType, { visible: boolean }> = new Map([
+      [UnitType.City, { visible: true }],
+      // ... existing entries ...
+      [UnitType.Farmland, { visible: true }],
+    ]);
+
+================================================================================
+STEP 9: UPDATE UI LAYER FOR PROGRESS BARS
+================================================================================
+
+File: src/client/graphics/layers/UILayer.ts
+
+Add to getProgress() method if your building needs progress tracking:
+
+    case UnitType.Farmland:
+      return this.deletionProgress(this.game, unit);
+
+================================================================================
+CURRENT BUILD TIMES (For Reference)
+================================================================================
+
+Building Type          | Build Time  | Upgrade Time | Destroy Time
+-----------------------|-------------|--------------|-------------
+City                   | 10 seconds  | 10 seconds   | 5 seconds
+Factory                | 20 seconds  | 20 seconds   | 5 seconds
+Port                   | 30 seconds  | 30 seconds   | 5 seconds
+Missile Silo           | 40 seconds  | 40 seconds   | 5 seconds
+SAM Launcher           | 40 seconds  | 40 seconds   | 5 seconds
+Defense Post           | 5 seconds   | N/A          | 5 seconds
+
+Note: 10 ticks = 1 second in the game
+
+================================================================================
+TIPS & BEST PRACTICES
+================================================================================
+
+1. COST FORMULA: Use exponential cost increases for balance:
+   - Linear: (numUnits + 1) * baseCost
+   - Exponential: Math.pow(2, numUnits) * baseCost
+   - Cap with Math.min() to prevent extreme costs
+
+2. TIMERS: Longer build times = higher strategic value
+   - Quick buildings (5-10 sec): Basic/common structures
+   - Medium (20-30 sec): Strategic structures
+   - Long (40+ sec): Powerful military structures
+
+3. TESTING: After adding your building:
+   - Build the project: npm run build-dev
+   - Test in-game: npm run dev:static
+   - Check console for errors
+
+4. ICONS: Use consistent style with existing icons
+   - Simple, clear silhouettes work best
+   - Consider visibility at small sizes
+
+================================================================================
+FILES TO MODIFY SUMMARY
+================================================================================
+
+Required files to modify:
+1. src/core/game/Game.ts - Add to UnitType enum and _structureTypes
+2. src/core/configuration/DefaultConfig.ts - Add unitInfo case
+3. src/client/graphics/layers/BuildMenu.ts - Add to build menu
+4. resources/lang/en.json - Add localization strings
+5. src/core/execution/ConstructionExecution.ts - Register building type
+
+Optional files (for advanced buildings):
+6. src/core/execution/[YourBuilding]Execution.ts - Custom behavior
+7. src/client/graphics/layers/StructureLayer.ts - Custom rendering
+8. src/client/graphics/layers/StructureIconsLayer.ts - Icon rendering
+9. src/client/graphics/layers/UILayer.ts - Progress bar display
+
+================================================================================
+QUESTIONS? NEED HELP?
+================================================================================
+
+If you need to:
+- Modify existing building behavior: Check the respective Execution files
+- Change costs or timers: Edit DefaultConfig.ts
+- Add new game mechanics: Start with Game.ts interfaces and PlayerImpl.ts
+
+Good luck building your new structure!
+================================================================================

@@ -1,0 +1,158 @@
+I am using the OpenFrontIO project and have already redesigned the main menu
+into a futuristic neon-cyan "FRONTX" style.
+
+Now I want the IN-GAME UI and MAP to fully match the new FRONTX style.
+
+Important:
+- Do NOT change any gameplay logic, networking, or map generation.
+- Only change visuals (CSS, React components, canvas rendering code).
+- The game MUST remain smooth and low-lag on low and high-end devices.
+
+=====================================================
+SCOPE – WHAT MUST BE UPDATED
+=====================================================
+
+Update ALL in-game HUD UI and map appearance so there is NO leftover
+old/gray OpenFront style:
+
+Panels to include (not an exhaustive list – search and update all of them):
+
+- Top-left leaderboard / stats table
+- Top-right pause/settings/timer cluster
+- Top-right player panel (player name, troops, actions)
+- Bottom-left resources panel (troops / gold / attack ratio)
+- Bottom-center command/action bar (icons for units, diplomacy, etc.)
+- Bottom-right wilderness / actions panel and Hide button
+- Radial command wheel that appears on selected territory
+- Any floating tooltips, alerts, or popups that still use the old style
+
+If any UI component still uses the old grey/flat look, update it.
+
+=====================================================
+VISUAL STYLE – MATCH THE FRONTX MENU
+=====================================================
+
+Use the same futuristic neon-cyan HUD style as my menu:
+
+General:
+- Background panels use glassmorphism:
+    background: rgba(0, 20, 45, 0.45);
+    backdrop-filter: blur(12px);
+- Border:
+    1px solid rgba(0, 230, 255, 0.45);
+    box-shadow: 0 0 6px rgba(0, 230, 255, 0.35);
+- Border-radius: 12px or 16px, consistent across HUD.
+- Primary accent color: #00e6ff
+- Text color: light, high-contrast on dark background.
+- Fonts consistent with menu (same family and weight).
+- Buttons/icons have subtle hover:
+    transform: scale(1.03);
+    box-shadow intensity slightly increased;
+    transition: 180–220ms ease-in-out.
+- Icons anchored – they must NOT jump or shift on hover.
+
+Specifics:
+- Leaderboard (top-left): glass panel, cyan header row, row hover glow.
+- Player panel (top-right): same glass panel; crown or rank icon with subtle pulse.
+- Top-right controls (pause, settings, etc.): round or rounded-square buttons
+  with clear icons and hover glow.
+- Bottom-left resources: bar-style HUD showing resources with cyan sliders
+  and readouts, consistent with menu sliders.
+- Bottom-center bar: icons in pill/rounded segments with equal sizes and spacing.
+- Bottom-right panel: same style; Hide button aligned and styled as a proper
+  neon-glass button.
+- Radial command wheel: update colors/icons to match theme, use semi-transparent
+  slices with cyan borders and subtle glow, text/icons clearly readable.
+
+=====================================================
+MAP RENDERING – TERRITORY & WATER STYLE
+=====================================================
+
+Update the map renderer so the regions look like a modern strategy game and
+match the FRONTX neon theme.
+
+Do NOT change region ownership logic, adjacency, or map geometry –
+only how it’s drawn.
+
+1) Terrain base:
+   - Keep geographic look (plains, desert, etc.) but use smooth colors:
+       desert: #e6d8a5
+       plains/grassland: #bfcf9c
+       savannah: #d7c08d
+       rainforest: #a6c9a2
+       highlands: #c5bdaa
+   - Light, non-pixelated blending (soft noise only if cheap).
+
+2) Ownership tint:
+   - After drawing terrain, overlay semi-transparent pastel tints per player:
+       pink (#f5b6c9)
+       sand (#e8d0a6)
+       olive (#c9d39a)
+       light gray (#d6d6d6)
+       soft green (#b8d9ba)
+   - Use alpha 0.35–0.55 so terrain is still visible:
+       ctx.fillStyle = 'rgba(r,g,b,0.45)';
+   - The local player’s land can use slightly higher alpha (~0.6).
+
+3) Borders:
+   - Stroke: rgba(20, 50, 70, 0.9), thickness ~2.5px
+   - Glow: ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(0,230,255,0.3)';
+     Reset shadow after borders.
+
+4) Water:
+   - Replace flat water with gradient:
+       top: #0e2745
+       mid: #0c3459
+       bottom: #0a3f6f
+   - Optional very faint animated caustic overlay (low-opacity, low-cost).
+
+5) Selection & Hover:
+   - Hover: brighten tint slightly, increase border brightness, scale label 1.05x.
+   - Selected region: add pulsing glow ring around border (opacity oscillates
+     using requestAnimationFrame or CSS animation); do NOT recalc geometry.
+
+6) Labels:
+   - Clean sans-serif, same as menu.
+   - Region names dark text with subtle light outline or shadow for readability.
+   - Player + troop count larger for selected region.
+
+=====================================================
+PERFORMANCE / NO-LAG REQUIREMENTS
+=====================================================
+
+The redesign must be optimized. Priority: smooth gameplay on low-end devices.
+
+- Avoid heavy per-frame computations, such as:
+   • expensive box-shadows on very large elements (keep them light and limited).
+   • multiple large CSS filters or blurs applied to big containers each frame.
+
+- Prefer GPU-friendly operations:
+   • Use transform and opacity for animations (scale, fade) instead of
+     layout-changing properties like top/left/width/height.
+   • Use CSS transitions/animations instead of JS timers whenever possible.
+
+- Cache what you can:
+   • Cache gradients and patterns for water and terrain.
+   • Avoid recomputing tints if ownership doesn’t change.
+   • Only redraw regions when needed, not every frame for static scenes.
+
+- Provide a simple quality safeguard:
+   • If device pixel ratio or performance is low, reduce glow intensity or
+     disable optional effects (like caustic water overlay) but KEEP core visuals.
+
+- Ensure that all new visual effects are tested on:
+   • high-res desktop
+   • typical laptop
+   • smaller screens (responsive layout)
+   without noticeable frame drops.
+
+=====================================================
+FINAL GOAL
+=====================================================
+
+End result:
+- All in-game HUD panels and the map visuals share the same FRONTX neon-glass
+  aesthetic as the main menu.
+- No old-style gray UI panels remain.
+- Gameplay behavior and logic are unchanged.
+- The game runs smoothly with minimal lag on a wide range of devices.

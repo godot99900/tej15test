@@ -1,0 +1,34 @@
+{
+  "footer_links": {
+    "privacy_policy": {
+      "url": "",
+      "enabled": true
+    },
+    "terms_of_service": {
+      "url": "",
+      "enabled": true
+    },
+    "support": {
+      "url": "",
+      "enabled": true
+    },
+    "contact": {
+      "url": "",
+      "enabled": true
+    }
+  },
+  "social_links": {
+    "discord": {
+      "url": "",
+      "enabled": false
+    },
+    "reddit": {
+      "url": "",
+      "enabled": false
+    },
+    "wiki": {
+      "url": "",
+      "enabled": false
+    }
+  }
+}

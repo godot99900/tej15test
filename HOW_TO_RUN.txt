@@ -1,0 +1,180 @@
+================================================================================
+                         KINGDOMWAR IO - LOCAL DEVELOPMENT GUIDE
+================================================================================
+
+This guide explains how to run FrontX locally in VSCode and how to 
+deploy it online.
+
+================================================================================
+REQUIREMENTS
+================================================================================
+
+- Node.js 18+ (recommended: Node.js 20)
+- npm (comes with Node.js)
+- Git
+- 4GB+ RAM for development
+- Modern web browser (Chrome, Firefox, Edge)
+
+================================================================================
+RUNNING LOCALLY IN VSCODE
+================================================================================
+
+1. CLONE THE REPOSITORY
+   ---------------------
+   git clone <repository-url>
+   cd kingdomwar-io
+
+2. INSTALL DEPENDENCIES
+   ----------------------
+   npm install
+
+3. ENVIRONMENT SETUP
+   ------------------
+   Create a .env file in the root directory (optional):
+   
+   GAME_ENV=dev
+   
+4. START THE DEVELOPMENT SERVER
+   -----------------------------
+   
+   Option A - Full Development Mode (requires high RAM):
+   npm run dev
+   
+   Option B - Static Server Mode (lower RAM usage):
+   npm run dev:static
+   
+   This runs:
+   - Frontend static server on port 5000
+   - Backend master server on port 3000
+   - Worker servers on ports 3001-3002
+
+5. ACCESS THE GAME
+   ----------------
+   Open your browser and go to:
+   http://localhost:5000
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+kingdomwar-io/
+├── src/
+│   ├── client/         # Frontend client code
+│   ├── core/           # Shared game logic
+│   └── server/         # Backend server code
+├── static/             # Pre-built frontend assets
+├── static-server.js    # Express static file server
+├── package.json        # Dependencies and scripts
+└── webpack.config.js   # Build configuration
+
+================================================================================
+AVAILABLE SCRIPTS
+================================================================================
+
+npm run dev           - Full development with webpack-dev-server
+npm run dev:static    - Development using static files (lower RAM)
+npm run build         - Build for production
+npm run start         - Start production server
+npm run lint          - Check code style
+npm run test          - Run tests
+
+================================================================================
+HOSTING ONLINE
+================================================================================
+
+OPTION 1: REPLIT
+----------------
+1. Import the project to Replit
+2. The project is pre-configured for Replit
+3. Click "Run" to start the game
+4. Use the provided URL to access your game
+
+OPTION 2: RAILWAY / RENDER
+--------------------------
+1. Connect your GitHub repository
+2. Set environment variables:
+   - GAME_ENV=prod
+   - NODE_ENV=production
+3. Build command: npm run build
+4. Start command: npm run start
+5. Expose port 5000
+
+OPTION 3: VPS / DEDICATED SERVER
+--------------------------------
+1. SSH into your server
+2. Install Node.js 20+
+3. Clone the repository
+4. Run: npm install
+5. Build: npm run build
+6. Start with PM2:
+   pm2 start npm --name "kingdomwar" -- run start
+
+7. Set up Nginx reverse proxy:
+   
+   server {
+       listen 80;
+       server_name yourdomain.com;
+       
+       location / {
+           proxy_pass http://localhost:5000;
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+           proxy_set_header Connection "upgrade";
+           proxy_set_header Host $host;
+       }
+   }
+
+8. Enable SSL with Let's Encrypt:
+   sudo certbot --nginx -d yourdomain.com
+
+OPTION 4: DOCKER
+----------------
+Create a Dockerfile:
+
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+EXPOSE 5000
+CMD ["npm", "run", "start"]
+
+Build and run:
+docker build -t kingdomwar .
+docker run -p 5000:5000 kingdomwar
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: Getting "out of memory" errors during build?
+A: Use npm run dev:static instead of npm run dev
+
+Q: WebSocket connections failing?
+A: Ensure ports 3000-3002 are not blocked by firewall
+
+Q: Game not loading lobbies?
+A: Wait for the backend servers to fully start (about 30 seconds)
+
+Q: Assets not loading?
+A: Clear browser cache and refresh
+
+================================================================================
+ATTRIBUTION
+================================================================================
+
+FrontX is powered by OpenFront, an open-source game framework.
+Licensed under AGPL-3.0. See LICENSE file for details.
+
+Original project: https://github.com/openfrontio/OpenFrontIO
+
+================================================================================
+SUPPORT
+================================================================================
+
+For issues and questions:
+- GitHub Issues: <your-github-url>/issues
+- Discord: https://discord.gg/jRpxXvG42t
+
+================================================================================

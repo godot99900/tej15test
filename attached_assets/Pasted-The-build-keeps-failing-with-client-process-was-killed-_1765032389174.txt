@@ -1,0 +1,95 @@
+The build keeps failing with "client process was killed (likely due to memory constraints during compilation)" in Replit. I need you to aggressively optimize both the BUILD and RUNTIME so it fits within low memory and can be scaled for very high traffic later.
+
+Important:
+- Do NOT change core game rules or gameplay.
+- You ARE allowed to refactor structure, configs, imports, and rendering code to reduce memory and CPU usage.
+- Frontend and backend must become as lightweight as possible.
+
+=====================
+1) BUILD / COMPILATION OPTIMIZATION
+=====================
+Goal: Make `npm run build` and `npm run dev` work within very low memory (Replit limits). Prevent the client process from being killed.
+
+Do the following:
+
+1. Reduce bundler memory usage:
+   - If using Vite: simplify vite.config to use esbuild where possible and disable heavy plugins.
+   - If using Webpack: enable persistent cache, split chunks aggressively, and reduce parallelism.
+   - Disable or minimize source maps in dev and build (use "cheap" or "false").
+   - Remove unused loaders/plugins (especially image optimizers and heavy analyzers).
+
+2. Avoid bundling huge assets directly:
+   - Do NOT import large .bin map files or textures directly into the JS bundle.
+   - Load large map data via HTTP fetch at runtime instead of bundling.
+   - Ensure large JSON / data files are in `public/` or static folder and streamed as needed.
+
+3. Tree-shake and code-split:
+   - Ensure only actually used functions are imported (no `import * as ...` for large libs).
+   - Add dynamic imports for heavy UI modules (e.g., modals, analytics, admin tools).
+   - Move dev-only utilities and debug code into a separate chunk that is not loaded in production.
+
+4. TypeScript / lint / tests:
+   - If TypeScript is used, disable "build + type check" in the same command. Type-check can run separately.
+   - Remove any prebuild lint/test steps from the build command that consume extra memory.
+   - If necessary, change "build" script to something like:
+     "build": "vite build --no-sourcemap" or equivalent for webpack.
+
+5. Simplify package.json scripts:
+   - `dev`: use the lightest possible dev server options.
+   - `build`: only run the bundler; no extra tooling that increases RAM usage.
+
+=====================
+2) FRONTEND RUNTIME OPTIMIZATION (CLIENT)
+=====================
+Goal: Game must stay smooth when many players expand at once, and not allocate unnecessary memory.
+
+1. Territory expansion:
+   - Use a single global animation loop (requestAnimationFrame) and a compact data structure for regions.
+   - Store region geometry (Path2D or vertex arrays) once at load time and reuse.
+   - Do not allocate new arrays/objects every frame in the render loop.
+   - Render static map layers to offscreen canvas and only redraw regions that change.
+
+2. Rendering:
+   - Prefer a single canvas/WebGL surface instead of many DOM elements.
+   - Batch drawing calls for regions, glows, and labels.
+   - Avoid expensive filters (blur, shadows) on very large areas; use simpler glow approximations.
+
+3. Memory management:
+   - Reuse buffers and typed arrays instead of new allocations.
+   - Ensure there are no growing arrays / maps that never get cleared.
+   - Remove debug logging and dev overlays in production.
+
+=====================
+3) BACKEND / SERVER-SIDE SCALABILITY
+=====================
+Goal: Structure backend code so it can scale up to millions of players when infrastructure is scaled (horizontal scaling). The code should not be the bottleneck.
+
+1. Stateless API and game logic:
+   - Make HTTP/WebSocket handlers stateless where possible.
+   - Store shared game state in a database or cache (Redis, etc.) instead of in-process globals.
+   - Design for horizontal scaling (multiple instances behind a load balancer).
+
+2. Efficient data models:
+   - Use compact data structures for territories, players, and game ticks.
+   - Avoid sending huge payloads to clients; send diffs/state changes instead of full state.
+   - Compress responses if framework supports it (gzip/brotli).
+
+3. Connection handling:
+   - Use WebSocket or efficient event system with proper heartbeat/cleanup of dead clients.
+   - Avoid blocking operations in request handlers; use async I/O anywhere possible.
+
+4. Resource limits:
+   - Add configuration so server can limit max rooms / max players per instance.
+   - Log memory usage and detect leaks early.
+
+=====================
+4) GENERAL CLEANUP
+=====================
+- Remove unused npm dependencies and heavy libraries, especially ones that are not essential to the game.
+- Replace large utility libraries with smaller equivalents or native APIs (e.g., remove lodash if only a few helpers are used).
+- Make sure the build command is minimal and production-focused.
+
+Final objective:
+- `npm run build` and `npm run dev` must run successfully on low-memory environments like Replit.
+- The client should not lag when many players expand territories.
+- The backend structure should be ready for hosting on scalable platforms (many instances, many players) without rewriting core logic later.

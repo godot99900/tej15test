@@ -1,0 +1,73 @@
+Do not replace the original map terrain rendering.  
+The map must still show real geography (plains, desert, forest, savannah, coastline, etc.).
+
+Instead of flat pastel colors replacing terrain, apply them as ownership overlays:
+
+=== BASE TERRAIN PAINTING (remains visible) ===
+
+1) Use a soft geographic texture style:
+   • subtle color variation for different biomes:
+       desert: #e6d8a5
+       plains/grassland: #bfcf9c
+       savannah: #d7c08d
+       rainforest: #a6c9a2
+       mountain highlands: #c5bdaa
+       dry scrubland: #ccc59b
+       coastline sands: #e8dab7
+
+2) Apply very soft noise or watercolor-like blending so terrain doesn’t look pixelated.
+
+3) Maintain geographic readability:
+   - shorelines darker edges / ocean contrast
+   - mountain ridges slightly darker highlight
+   - rivers and lakes soft blue tint
+
+=== PLAYER OWNERSHIP OVERLAY (on top of terrain) ===
+
+Instead of replacing terrain with solid pastel colors,
+use semi-transparent pastel overlays:
+
+   • pink (#f5b6c9)
+   • sand (#e8d0a6)
+   • olive (#c9d39a)
+   • light gray (#d6d6d6)
+   • soft green (#b8d9ba)
+
+These overlays should NOT hide terrain — they should tint it:
+
+   fillOverlay = pastelColor with alpha 0.35–0.55
+
+Implementation example:
+   ctx.fillStyle = 'rgba(245,182,201,0.45)'
+
+So the land still looks geographical,
+but lightly tinted to show ownership.
+
+=== BORDER OUTLINES ===
+
+• Keep region edges sharp:
+    border: 2px darker stroke
+    outer glow: cyan rgba(0,230,255,0.25)
+
+=== TERRITORY EMPHASIS ===
+
+• The player’s land gets stronger tint:
+    alpha 0.6
+• Enemy land weaker tint:
+    alpha 0.35
+
+=== HOVER/SELECT EFFECT ===
+
+• brighten tint at hover
+• pulse glow at selection
+
+=== KEY RULE ===
+
+Do not redraw terrain textures with the pastel colors —  
+they are overlays indicating ownership,
+not map geography.
+
+This produces:
+⭐ Beautiful readable terrain
+⭐ Clean territory ownership visualization
+⭐ No flat cartoon look
